@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWFA First Aid – Study Notes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  :root {
+    --red: #E63946;
+    --red-light: #fff0f0;
+    --amber: #F4A261;
+    --amber-light: #fff8ef;
+    --green: #2A9D8F;
+    --green-light: #edf8f6;
+    --blue: #264653;
+    --blue-mid: #457B9D;
+    --cream: #FAFAF7;
+    --ink: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --shadow-hover: 0 6px 24px rgba(0,0,0,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--blue);
+    color: #fff;
+    padding: 2.5rem 2rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: var(--red);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    flex: 1;
+  }
+  header p.subtitle {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 0.25rem;
+    width: 100%;
+  }
+
+  /* ── NAV PILLS ── */
+  .nav-wrap {
+    max-width: 900px;
+    margin: 1.5rem auto 0;
+    padding: 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .nav-pill {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    color: var(--blue);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-pill:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 100px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-icon {
+    font-size: 1.4rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 0.9rem;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--blue);
+  }
+  .card p { color: var(--ink); margin-bottom: 0.3rem; font-size: 0.92rem; }
+  .card ul { padding-left: 1.2rem; }
+  .card ul li { font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+  /* ── COLOUR VARIANTS ── */
+  .card.red   { border-left: 4px solid var(--red);   background: var(--red-light); }
+  .card.amber { border-left: 4px solid var(--amber); background: var(--amber-light); }
+  .card.green { border-left: 4px solid var(--green); background: var(--green-light); }
+
+  /* ── STEP BOX ── */
+  .steps { display: grid; gap: 0.5rem; }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+  }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    min-width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .step-num.r { background: var(--red); }
+  .step-num.b { background: var(--blue-mid); }
+  .step-num.g { background: var(--green); }
+  .step-text { font-size: 0.9rem; }
+  .step-text strong { font-weight: 600; }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+  }
+  .alert.danger  { background: #fef2f2; border: 1.5px solid #fca5a5; }
+  .alert.warning { background: #fffbeb; border: 1.5px solid #fbbf24; }
+  .alert.info    { background: #eff6ff; border: 1.5px solid #93c5fd; }
+  .alert .icon { font-size: 1.1rem; margin-top: 0.05rem; }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: var(--blue);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.55rem 0.8rem;
+  }
+  td { padding: 0.45rem 0.8rem; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: #f9fafb; }
+
+  /* ── PILL TAG ── */
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
+    margin-right: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .tag.red   { background: var(--red);   color: #fff; }
+  .tag.blue  { background: var(--blue-mid); color: #fff; }
+  .tag.green { background: var(--green); color: #fff; }
+  .tag.amber { background: var(--amber); color: #fff; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2rem 0;
+  }
+
+  /* ── MNEMONIC ── */
+  .mnemonic {
+    background: var(--blue);
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 0.9rem;
+  }
+  .mnemonic .letters {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+    margin-bottom: 0.4rem;
+  }
+  .mnemonic table { font-size: 0.88rem; }
+  .mnemonic th { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); }
+  .mnemonic td { color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .mnemonic tr:nth-child(even) td { background: rgba(255,255,255,0.05); }
+
+  /* ── GRID 2-COL ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    max-width: 900px;
+    margin: 1.5rem auto 0;
+    padding: 0 1rem;
+  }
+  #search {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #search:focus { border-color: var(--blue-mid); }
+
+  .highlight { background: #fef08a; border-radius: 3px; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="badge">AWFA v7.4</span>
+    <div>
+      <h1>First Aid Study Notes</h1>
+      <p class="subtitle">Australia Wide First Aid — HLTAID009 / HLTAID011 / HLTAID012 · Exam-ready reference</p>
+    </div>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <input type="text" id="search" placeholder="🔍  Search notes (e.g. CPR, anaphylaxis, burns)…" oninput="doSearch(this.value)">
+</div>
+
+<div class="nav-wrap">
+  <a class="nav-pill" href="#basics">Basics & Legal</a>
+  <a class="nav-pill" href="#drsabcd">DRSABCD</a>
+  <a class="nav-pill" href="#cpr">CPR & AED</a>
+  <a class="nav-pill" href="#choking">Choking</a>
+  <a class="nav-pill" href="#cardiac">Cardiac</a>
+  <a class="nav-pill" href="#stroke">Stroke</a>
+  <a class="nav-pill" href="#seizure">Seizures</a>
+  <a class="nav-pill" href="#asthma">Asthma</a>
+  <a class="nav-pill" href="#anaphylaxis">Anaphylaxis</a>
+  <a class="nav-pill" href="#diabetes">Diabetes</a>
+  <a class="nav-pill" href="#bleeding">Bleeding</a>
+  <a class="nav-pill" href="#burns">Burns</a>
+  <a class="nav-pill" href="#injuries">Injuries</a>
+  <a class="nav-pill" href="#environmental">Environmental</a>
+  <a class="nav-pill" href="#bites">Bites & Stings</a>
+  <a class="nav-pill" href="#children">Children</a>
+  <a class="nav-pill" href="#classroom" style="background:var(--red);color:#fff;border-color:var(--red)">📝 课堂笔记</a>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 1. BASICS & LEGAL -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="basics">
+  <div class="section-header">
+    <div class="section-icon" style="background:#EEF2FF">📋</div>
+    <h2>Principles, Legal & Workplace</h2>
+  </div>
+
+  <div class="card green">
+    <h3>5 Principles of First Aid</h3>
+    <ul>
+      <li><strong>Preserve life</strong> — casualty, bystander, AND yourself</li>
+      <li><strong>Protect from further harm</strong> — ensure scene is safe</li>
+      <li><strong>Provide pain relief</strong> — ice packs, slings, etc.</li>
+      <li><strong>Prevent worsening</strong> — your treatment must not make it worse</li>
+      <li><strong>Provide reassurance</strong> — stay calm, stay with the casualty</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Emergency Numbers 🇦🇺</h3>
+    <ul>
+      <li><strong>000</strong> — Ambulance, Fire, Police (national)</li>
+      <li><strong>112</strong> — Emergency from any mobile, worldwide GSM coverage</li>
+      <li><strong>106</strong> — Text-based emergency for deaf/speech impaired (TTY only)</li>
+      <li><strong>13 11 26</strong> — Poisons Information Centre (24/7)</li>
+      <li><strong>1800 022 222</strong> — Health Direct</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <h3>Legal: Duty of Care</h3>
+    <ul>
+      <li>Once you START first aid, you have a duty to continue until: scene is unsafe · another first aider takes over · EMS arrives · casualty recovers · you're physically unable</li>
+      <li>You are <strong>protected from civil liability</strong> if acting in good faith, without expectation of payment, with reasonable care and skill</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Negligence (all 4 must be present)</h3>
+      <ul>
+        <li>Duty of care existed</li>
+        <li>Standard of reasonable care NOT met</li>
+        <li>Breach of standard of care</li>
+        <li>Harm resulted from the breach</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Consent</h3>
+      <ul>
+        <li>Ask before treating a conscious adult</li>
+        <li>Unconscious → consent waived under Common Law</li>
+        <li>Children under 18 = impaired decision-making capacity</li>
+        <li>Parents/guardians usually give consent on enrolment</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Privacy & Confidentiality</h3>
+    <p>Share incident/casualty info <strong>only</strong> with Emergency Services or workplace supervisor. Never photograph, discuss publicly, or disclose personal details.</p>
+  </div>
+
+  <div class="card">
+    <h3>CPR Refresher Schedule (ARC)</h3>
+    <ul>
+      <li><strong>CPR</strong> — refresh every <strong>12 months</strong></li>
+      <li><strong>First Aid qualification</strong> — renew every <strong>3 years</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Incident Report Must Include</h3>
+    <ul>
+      <li>Date and time of incident</li>
+      <li>Casualty details (name, DOB, address)</li>
+      <li>History of illness/injury</li>
+      <li>Signs, symptoms, vital signs observed</li>
+      <li>First aider's assessment</li>
+      <li>Name, title, signature of first aider + date of report</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 2. DRSABCD -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="drsabcd">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FEF2F2">🚨</div>
+    <h2>Basic Life Support — DRSABCD</h2>
+  </div>
+
+  <div class="mnemonic">
+    <div class="letters">D R S A B C D</div>
+    <table>
+      <tr><th>Letter</th><th>Stands for</th><th>Key action</th></tr>
+      <tr><td><strong>D</strong></td><td>Danger</td><td>Check for hazards to yourself, bystanders, casualty</td></tr>
+      <tr><td><strong>R</strong></td><td>Response</td><td>Use C.O.W.S. — Can you hear me? Open eyes. What's your name? Squeeze my hand.</td></tr>
+      <tr><td><strong>S</strong></td><td>Send for Help</td><td>Call 000, ask bystander to get AED</td></tr>
+      <tr><td><strong>A</strong></td><td>Airway</td><td>Head tilt + chin lift (adult/child); neutral position for infant. "Airway over spine, every time."</td></tr>
+      <tr><td><strong>B</strong></td><td>Breathing</td><td>Look, Listen, Feel ≤10 sec. If breathing normally → recovery position</td></tr>
+      <tr><td><strong>C</strong></td><td>CPR</td><td>30 compressions : 2 rescue breaths at 100–120/min</td></tr>
+      <tr><td><strong>D</strong></td><td>Defibrillation</td><td>Attach AED ASAP; follow prompts; stand clear for shock</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Recovery Position</h3>
+    <ul>
+      <li>For unconscious people <strong>breathing normally</strong> — prevents choking on vomit</li>
+      <li>Head tilted downward to allow fluid to drain</li>
+      <li><strong>Pregnant women</strong> → left side (prevents pressure on inferior vena cava)</li>
+      <li><strong>Infants</strong> → held in position by first aider (they roll back)</li>
+      <li>Reassess breathing every <strong>60 seconds</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Normal Vital Signs (reference)</h3>
+    <table>
+      <tr><th>Age</th><th>Heart rate (bpm)</th><th>Resp. rate (/min)</th></tr>
+      <tr><td>1–12 months</td><td>100–160</td><td>30–60</td></tr>
+      <tr><td>1–5 years</td><td>80–130</td><td>20–40</td></tr>
+      <tr><td>6–14 years</td><td>60–110</td><td>15–30</td></tr>
+      <tr><td>15+ adult</td><td>60–100</td><td>12–20</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Standard Precautions / Infection Control</h3>
+    <ul>
+      <li>Wash hands before and after (soap + water, between fingers + under nails)</li>
+      <li>Wear nitrile/latex gloves; use face shield for rescue breaths</li>
+      <li>Use clean bandages; avoid coughing/speaking over wounds</li>
+      <li>Dispose of sharps, dressings, and soiled clothing safely</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 3. CPR & AED -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="cpr">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FEF2F2">❤️</div>
+    <h2>CPR & AED</h2>
+  </div>
+
+  <div class="alert danger">
+    <span class="icon">⚠️</span>
+    <span><strong>ARC Guideline:</strong> 30 compressions → 2 rescue breaths. Rate: <strong>100–120/min</strong> for ALL ages. Compress ⅓ depth of chest.</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Compressions — How</h3>
+      <ul>
+        <li><strong>Adult:</strong> 2 hands, heel of hand, centre of lower sternum</li>
+        <li><strong>Child (1–8 yrs):</strong> 1 or 2 hands</li>
+        <li><strong>Infant (&lt;1 yr):</strong> 2 fingers only</li>
+        <li>Allow full chest recoil between compressions</li>
+        <li>Minimise interruptions — swap every ~2 min if multiple rescuers</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Rescue Breaths — Volume</h3>
+      <ul>
+        <li><strong>Adult:</strong> full breath</li>
+        <li><strong>Child:</strong> shallow breath</li>
+        <li><strong>Infant:</strong> puff only (cover nose AND mouth)</li>
+        <li>Head tilt + chin lift; watch chest rise</li>
+        <li>If chest doesn't rise: check mouth for obstruction, reposition head, try again</li>
+        <li>Max <strong>2 attempts</strong> before returning to compressions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card amber">
+    <h3>When to Stop CPR</h3>
+    <ul>
+      <li>Casualty starts breathing normally</li>
+      <li>Scene becomes too dangerous</li>
+      <li>Healthcare professional takes over</li>
+      <li>Authorised professional tells you to stop</li>
+      <li>You are physically unable to continue</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>AED — Key Points</h3>
+    <ul>
+      <li>Attach to ALL unconscious non-breathing casualties — it only shocks shockable rhythms</li>
+      <li>Every minute delay reduces survival by ~<strong>10%</strong></li>
+      <li>One pad: <strong>right chest below collarbone</strong>; other pad: <strong>left side below armpit</strong></li>
+      <li>Ensure chest is <strong>dry</strong>; no one touching casualty when analysing or shocking</li>
+      <li><strong>Pacemaker/implant:</strong> place pad at least 8 cm away; remove medication patches first</li>
+      <li><strong>Children &lt;8 yrs:</strong> use paediatric pads if available; if pads risk touching, use front–back position</li>
+      <li>Continue CPR until AED ready to analyse; resume immediately after shock</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Chain of Survival (4 links)</h3>
+    <ol style="padding-left:1.2rem; font-size:0.9rem">
+      <li>Early recognition + call for help</li>
+      <li>Early CPR</li>
+      <li>Early defibrillation</li>
+      <li>Early advanced care (paramedics)</li>
+    </ol>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 4. CHOKING -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="choking">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FFF7ED">🤧</div>
+    <h2>Choking</h2>
+  </div>
+
+  <div class="grid2">
+    <div class="card green">
+      <h3>Mild/Partial Obstruction — Effective Cough</h3>
+      <ul>
+        <li>Can still cough, breathe (noisily)</li>
+        <li>Encourage coughing — DO NOT slap back</li>
+        <li>Call 000 if blockage not cleared</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>Severe/Complete Obstruction — Ineffective Cough</h3>
+      <ul>
+        <li>Cannot breathe, speak, cry, or cough</li>
+        <li>Grips throat (adults), flaring nostrils, cyanosis</li>
+        <li>Agitated, deteriorating consciousness</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num r">1</div>
+      <div class="step-text">Up to <strong>5 firm back blows</strong> between shoulder blades (heel of hand). Adult/child: lean forward, support chest. Infant: face-down over forearm at 45°, head down.</div>
+    </div>
+    <div class="step">
+      <div class="step-num r">2</div>
+      <div class="step-text">If unsuccessful → up to <strong>5 chest thrusts</strong> (sharper, slower than compressions). Centre of chest same as CPR. Check airway after each thrust.</div>
+    </div>
+    <div class="step">
+      <div class="step-num r">3</div>
+      <div class="step-text">Repeat cycles. If <strong>unconscious</strong>: lower to ground, finger sweep if visible obstruction, call 000, commence CPR.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 5. CARDIAC CONDITIONS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="cardiac">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FEF2F2">💔</div>
+    <h2>Cardiac Conditions</h2>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Heart Attack (Myocardial Infarction)</h3>
+      <p><strong>Cause:</strong> blocked coronary artery (plumbing problem)</p>
+      <p><strong>Signs:</strong> Pale, sweating, rapid/shallow breathing, chest pain radiating to shoulders/neck/jaw/arms, nausea/vomiting</p>
+      <p><strong>Treatment:</strong></p>
+      <ul>
+        <li>Call 000; call for AED</li>
+        <li>Sit in position of comfort</li>
+        <li>Assist with prescribed heart medication (tablet/spray under tongue)</li>
+        <li>ARC recommends <strong>300 mg aspirin dissolved in water</strong> (if no allergy)</li>
+        <li>Reassure; monitor vital signs</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Cardiac Arrest (SCA)</h3>
+      <p><strong>Cause:</strong> electrical malfunction — ventricular fibrillation (electrical problem)</p>
+      <p><strong>NOT the same as heart attack!</strong></p>
+      <p><strong>Treatment:</strong> DRSABCD + AED immediately</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Angina</h3>
+      <ul>
+        <li>Similar symptoms to heart attack; usually triggered by exertion/stress</li>
+        <li>Relieved by rest; if not, use prescribed spray/tablet</li>
+        <li>If pain persists &gt;10–15 minutes → treat as heart attack, call 000</li>
+        <li>If pain doesn't improve in <strong>5 min</strong> → call 000</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Heart Failure</h3>
+      <ul>
+        <li>Bubbly/gasping breaths, frothy sputum</li>
+        <li>Swelling of ankles/legs</li>
+        <li>Call 000; sit upright (do NOT raise legs)</li>
+        <li>Reassurance</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 6. STROKE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="stroke">
+  <div class="section-header">
+    <div class="section-icon" style="background:#F5F3FF">🧠</div>
+    <h2>Stroke</h2>
+  </div>
+
+  <div class="mnemonic" style="background: #4338CA">
+    <div class="letters">F.A.S.T.</div>
+    <table>
+      <tr><th>Letter</th><th>Test</th></tr>
+      <tr><td><strong>F</strong></td><td>Facial weakness — Can they smile? Has mouth/eye drooped?</td></tr>
+      <tr><td><strong>A</strong></td><td>Arm weakness — Can they raise both arms?</td></tr>
+      <tr><td><strong>S</strong></td><td>Speech problems — Can they speak clearly?</td></tr>
+      <tr><td><strong>T</strong></td><td>Time to act — Call 000 immediately if they fail ANY one test</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Treatment</h3>
+    <ul>
+      <li>Call 000 immediately</li>
+      <li>Position of comfort; do NOT give food or drink</li>
+      <li>Talk to casualty even if unconscious</li>
+      <li>Recovery position if unconscious and breathing; maintain body temperature</li>
+      <li>Prompt action can prevent further brain damage — brain cells die within ~1 hour</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>TIA (Mini Stroke) vs CVA</h3>
+    <ul>
+      <li><strong>TIA:</strong> symptoms resolve within 24 hours — but NEVER ignore; treat as warning of full stroke</li>
+      <li><strong>CVA:</strong> permanent brain damage (blocked or ruptured vessel)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 7. SEIZURES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="seizure">
+  <div class="section-header">
+    <div class="section-icon" style="background:#F0FDF4">⚡</div>
+    <h2>Seizures & Febrile Convulsions</h2>
+  </div>
+
+  <div class="card green">
+    <h3>Treatment (all seizure types — same approach)</h3>
+    <ul>
+      <li>Stay calm; remain with casualty</li>
+      <li>Protect from harm — clear objects; protect head</li>
+      <li>Loosen tight clothing</li>
+      <li>Note start time and duration</li>
+      <li>When convulsions stop → recovery position; maintain airway</li>
+      <li>Call 000</li>
+      <li>Reassure during recovery</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <h3>DO NOT</h3>
+    <ul>
+      <li>Do NOT put anything in the mouth</li>
+      <li>Do NOT restrain the casualty</li>
+      <li>Do NOT move unless in danger</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <h3>Febrile Convulsions (Children 6 months–6 years)</h3>
+    <p>High fever triggers seizure. Call 000 if: seizure &gt;5 min · more than 1 convulsion · child doesn't wake · child injured or very ill.</p>
+    <p>Call GP if: seizure &lt;5 min · previous illness before convulsion.</p>
+    <p>Do NOT put in bath. Do NOT restrain.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 8. ASTHMA -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="asthma">
+  <div class="section-header">
+    <div class="section-icon" style="background:#F0F9FF">🫁</div>
+    <h2>Asthma</h2>
+  </div>
+
+  <div class="mnemonic" style="background:#0369A1">
+    <div class="letters">4 × 4 × 4</div>
+    <p style="color:#fff; font-size:0.9rem; margin-bottom:0.6rem">1 puff → 4 breaths → repeat for 4 puffs total → wait 4 minutes → repeat if no improvement</p>
+    <p style="color:#e0f2fe; font-size:0.85rem">If still no improvement after repeating: call 000 and continue every 4 min until ambulance arrives</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>With Spacer</h3>
+      <ol style="padding-left:1.2rem; font-size:0.9rem">
+        <li>Shake inhaler, insert into spacer</li>
+        <li>Give 1 puff → casualty breathes in + out 4 times through spacer</li>
+        <li>Repeat until 4 puffs given</li>
+        <li>Wait 4 min</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Without Spacer</h3>
+      <ol style="padding-left:1.2rem; font-size:0.9rem">
+        <li>Shake inhaler</li>
+        <li>Give 1 puff → casualty holds breath for 4 seconds</li>
+        <li>Repeat until 4 puffs given</li>
+        <li>Wait 4 min</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Reliever vs Preventer</h3>
+    <ul>
+      <li><strong>Reliever (blue/grey puffer):</strong> use during an attack — bronchodilator, fast relief</li>
+      <li><strong>Preventer:</strong> taken regularly to reduce inflammation — NOT for emergencies</li>
+    </ul>
+  </div>
+
+  <div class="alert danger">
+    <span class="icon">🚨</span>
+    <span>If collapsed: call 000, give 4 puffs, repeat every 4 min. If unconscious + not breathing → commence CPR.</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 9. ANAPHYLAXIS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="anaphylaxis">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FEF2F2">🍯</div>
+    <h2>Allergic Reactions & Anaphylaxis</h2>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Mild–Moderate Reaction</h3>
+      <ul>
+        <li>Swelling of lips, face, eyes</li>
+        <li>Hives / welts / body redness</li>
+        <li>Tingling mouth</li>
+        <li>Abdominal pain / vomiting (insect stings)</li>
+      </ul>
+      <p style="margin-top:0.5rem"><strong>Treatment:</strong> calm, flick out sting/freeze dry tick, cold compress, monitor, follow ASCIA Action Plan, give other prescribed meds, call family</p>
+    </div>
+    <div class="card red">
+      <h3>Severe Reaction (Anaphylaxis)</h3>
+      <ul>
+        <li>Throat/tongue/lip swelling</li>
+        <li>Noisy / difficult breathing, hoarse voice</li>
+        <li>Persistent cough or wheeze</li>
+        <li>Abdominal cramps, nausea, vomiting, diarrhoea</li>
+        <li>Dizziness, collapse, loss of consciousness</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num r">1</div>
+      <div class="step-text"><strong>Lay flat</strong> — do NOT allow to stand or walk. Sit up only if breathing difficult. Recovery position if unconscious.</div>
+    </div>
+    <div class="step">
+      <div class="step-num r">2</div>
+      <div class="step-text">Administer <strong>EpiPen® / Anapen®</strong> — hold to outer mid-thigh (with or without clothing). Click → hold 3 seconds.</div>
+    </div>
+    <div class="step">
+      <div class="step-num r">3</div>
+      <div class="step-text"><strong>Call 000 immediately</strong> — even if casualty feels better. Effect lasts only 15–20 min.</div>
+    </div>
+    <div class="step">
+      <div class="step-num r">4</div>
+      <div class="step-text">Further EpiPen® if no improvement after <strong>5 min</strong> (if available). Monitor for relapse.</div>
+    </div>
+  </div>
+
+  <div class="alert warning">
+    <span class="icon">💡</span>
+    <span><strong>If unsure asthma or anaphylaxis:</strong> give EpiPen FIRST, then asthma reliever.</span>
+  </div>
+
+  <div class="card">
+    <h3>EpiPen® Colours</h3>
+    <ul>
+      <li><strong>Green EpiPen Jr:</strong> child &lt;20 kg</li>
+      <li><strong>Yellow EpiPen:</strong> adult ≥20 kg</li>
+      <li>Store below 25°C, away from sunlight. Not in fridge. Check expiry regularly.</li>
+      <li>Single use only. Replace immediately after use.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 10. DIABETES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="diabetes">
+  <div class="section-header">
+    <div class="section-icon" style="background:#ECFDF5">🍬</div>
+    <h2>Diabetes</h2>
+  </div>
+
+  <div class="alert info">
+    <span class="icon">ℹ️</span>
+    <span><strong>Rule:</strong> If unsure high or low blood sugar — always treat as HYPOGLYCAEMIA (low blood sugar).</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card red">
+      <h3>Hypoglycaemia (Low Blood Sugar)</h3>
+      <p><strong>Signs:</strong> pale, sweating, hunger, dizzy, headache, tingling mouth, slurred speech, confused/aggressive, rapid pulse, shaking, drowsy → unconscious</p>
+      <p><strong>Treatment (conscious):</strong></p>
+      <ul>
+        <li>Rest; give fast sugar: 5–20 jelly beans, OR 200 ml juice/soft drink (NOT diet), OR 2–4 tsp sugar/honey</li>
+        <li>Monitor 10 min</li>
+        <li>If no improvement in 10–15 min → call 000 + repeat sugar</li>
+        <li>If improves → give starchy food (fruit, sandwich, biscuits)</li>
+        <li>Do NOT give insulin</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>Hyperglycaemia (High Blood Sugar)</h3>
+      <p><strong>Signs:</strong> hot dry skin, sunken eyes, very thirsty, frequent urination, acetone breath, drowsy, abdominal pain, rapid pulse/breathing, blurred vision → coma</p>
+      <p><strong>Treatment:</strong> Requires medical expertise. Call 000. Follow diabetes management plan. Do NOT give insulin.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 11. BLEEDING -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="bleeding">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FEF2F2">🩸</div>
+    <h2>Bleeding Control</h2>
+  </div>
+
+  <div class="mnemonic" style="background:#7F1D1D">
+    <div class="letters">R.I.D.</div>
+    <p style="color:#fff; font-size:0.9rem">Rest · Immobilise · Direct pressure</p>
+  </div>
+
+  <div class="card">
+    <h3>Basic Wound Care</h3>
+    <ul>
+      <li>Wash hands / wear PPE</li>
+      <li>Cleanse with clean water or antiseptic; remove particles with sterile instruments or saline flush</li>
+      <li>Apply direct pressure to stop bleeding; cover with sterile dressing</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <h3>Life-Threatening Bleeding — When it applies</h3>
+    <ul>
+      <li>Amputated/partially amputated limb above wrist or ankle</li>
+      <li>Shark attack, propeller, or major trauma</li>
+      <li>Bleeding not controlled by direct pressure</li>
+      <li>Bleeding + signs of shock (pale, sweaty, pulse &gt;100, decreased consciousness)</li>
+    </ul>
+    <p style="margin-top:0.5rem"><strong>Life-threatening bleeding control takes priority over airway/breathing!</strong></p>
+  </div>
+
+  <div class="card">
+    <h3>Arterial Tourniquet</h3>
+    <ul>
+      <li>Apply <strong>5–7 cm above wound</strong></li>
+      <li>Note the time applied</li>
+      <li>Do NOT cover or remove — leave for specialist care</li>
+      <li>If bleeding continues → apply another tourniquet above first</li>
+      <li>Last resort only — limbs only</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Nosebleed</h3>
+    <ul>
+      <li>Pinch fleshy part of nose (below bone)</li>
+      <li>Sit down; lean forward</li>
+      <li>Hold pressure until bleeding stops; rest 10 min (20 min after exercise/hot weather)</li>
+      <li>If bleeding persists &gt;20 min → seek medical aid</li>
+      <li>Do not swallow blood; do not blow nose for several hours</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Embedded Objects</h3>
+    <ul>
+      <li>Do NOT remove penetrating objects</li>
+      <li>Build a "ring bandage" around it — no pressure on object</li>
+      <li>Immobilise; call 000</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <h3>Amputated Part — Preservation</h3>
+    <ul>
+      <li>Keep dry; do not wash or clean</li>
+      <li>Seal in plastic bag → place in iced water (no direct contact with ice)</li>
+      <li>Ensure it goes to hospital with the casualty — microsurgery may reattach it</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 12. BURNS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="burns">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FFF7ED">🔥</div>
+    <h2>Burns</h2>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Burns Classification</h3>
+      <ul>
+        <li><strong>Superficial:</strong> redness only (like sunburn) — outer skin layer</li>
+        <li><strong>Partial thickness:</strong> blistering — outer + inner skin layers</li>
+        <li><strong>Full thickness:</strong> white or blackened — all layers + underlying tissue</li>
+      </ul>
+    </div>
+    <div class="card green">
+      <h3>Radiation/Heat Burns Treatment</h3>
+      <ul>
+        <li>Cool with <strong>running water for 20 minutes</strong></li>
+        <li>Cover with clean non-stick sterile dressing</li>
+        <li>Remove rings/jewellery if possible</li>
+        <li>Keep unburnt areas warm to prevent hypothermia</li>
+        <li>Treat for shock if severe</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert danger">
+    <span class="icon">🚫</span>
+    <span>DO NOT: break blisters · use ice/ice water · apply powders, ointments, lotions · peel off clothing stuck to skin · use excessive cooling (causing shivering)</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Chemical Burns</h3>
+      <ul>
+        <li>Goal: dilute the chemical (not cool)</li>
+        <li>Remove clothing carefully; brush off powder</li>
+        <li>Rinse with cool running water for <strong>1 hour or until stinging stops</strong></li>
+        <li>Call Poisons Info: 13 11 26; call 000</li>
+        <li>DO NOT use water on acid/alkali burns (increases heat)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Seek Medical Aid If</h3>
+      <ul>
+        <li>Burn larger than casualty's palm</li>
+        <li>Infant, child, or elderly casualty</li>
+        <li>Burns to hands, face, feet, or genitals</li>
+        <li>Any inhalation burn</li>
+        <li>Electrical burn</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 13. INJURIES (Soft Tissue, Fractures, Spinal, Head) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="injuries">
+  <div class="section-header">
+    <div class="section-icon" style="background:#F0F9FF">🦴</div>
+    <h2>Injuries</h2>
+  </div>
+
+  <div class="card">
+    <h3>Soft Tissue Injuries — R.I.C.E.R.</h3>
+    <table>
+      <tr><th>Letter</th><th>Action</th></tr>
+      <tr><td><strong>R</strong>est</td><td>Immediately rest to reduce bleeding & swelling</td></tr>
+      <tr><td><strong>I</strong>ce</td><td>Apply 10–15 min on, 30–60 min off; never directly on skin</td></tr>
+      <tr><td><strong>C</strong>ompression</td><td>Elastic bandage to limit swelling</td></tr>
+      <tr><td><strong>E</strong>levation</td><td>Raise limb above heart level</td></tr>
+      <tr><td><strong>R</strong>eferral</td><td>Refer for medical assessment</td></tr>
+    </table>
+    <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--muted)">Most important for first 48–72 hours. Do not stretch or massage strained muscle for 24 hours.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Fractures</h3>
+      <ul>
+        <li><strong>Closed:</strong> bone broken, no external wound</li>
+        <li><strong>Open:</strong> wound exposing fracture site</li>
+        <li><strong>Complicated:</strong> damage to organs/vessels</li>
+        <li>Support in comfortable position; do NOT use splints (medical professional only)</li>
+        <li>Call 000 or transport to hospital</li>
+        <li>Check circulation beyond fracture point</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Dislocations</h3>
+      <ul>
+        <li>Sudden joint pain, deformity, swelling, loss of movement</li>
+        <li>Support in comfortable position; do NOT attempt to reduce (doctors only)</li>
+        <li>Call 000 or transport</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card red">
+    <h3>Spinal Injury</h3>
+    <ul>
+      <li>Suspect with: high-speed accidents, head injury, diving, falls, contact sport</li>
+      <li><strong>"Airway over spine, every time"</strong> — airway takes priority</li>
+      <li>Conscious + breathing: call 000; keep still; support head/neck; do not move more than necessary</li>
+      <li>Unconscious + breathing: gentle recovery position using HAINES technique; support head/neck</li>
+      <li>Do NOT remove helmet; do NOT use improvised neck braces</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <h3>Head Injuries</h3>
+    <ul>
+      <li>Always treat seriously — symptoms may appear hours later</li>
+      <li>Warning signs: fluid from nose/ears, unequal pupils, raccoon eyes, deteriorating consciousness</li>
+      <li>Call 000; immobilise head; recovery position if unconscious</li>
+      <li>All head-injured patients → also treat for spinal injury</li>
+      <li>Do NOT allow concussed person to "play on"</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Shock</h3>
+    <p><strong>Signs:</strong> cold/pale/clammy skin, rapid shallow breathing, dizziness, thirst, nausea, collapse, altered consciousness</p>
+    <ul>
+      <li>Call 000; control bleeding</li>
+      <li>Conscious → lie flat on back</li>
+      <li>Unconscious → recovery position</li>
+      <li>Keep warm (do NOT apply direct heat); do NOT raise legs</li>
+      <li>Reassure and monitor</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 14. ENVIRONMENTAL -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="environmental">
+  <div class="section-header">
+    <div class="section-icon" style="background:#F0FDF4">🌡️</div>
+    <h2>Environmental Emergencies</h2>
+  </div>
+
+  <div class="grid2">
+    <div class="card red">
+      <h3>Heat Stroke ⚠️ Life-threatening</h3>
+      <p>Core temp &gt;40.6°C. Body temp regulation fails.</p>
+      <p><strong>Signs:</strong> Hot DRY skin (no sweating in most cases), disoriented, irrational, seizures</p>
+      <p><strong>Treatment:</strong> Strip clothing; cool or ice-water immersion (most effective); ice packs to neck, groin, armpits; fan vigorously. Call 000 only once cooling is under way.</p>
+    </div>
+    <div class="card amber">
+      <h3>Heat Exhaustion</h3>
+      <p><strong>Signs:</strong> Pale cool clammy skin, fatigue, sweating, cramps, thirst, headache, dizziness</p>
+      <p><strong>Treatment:</strong> Rest in shade; lie down; remove clothing; sponge with water; cool water to drink; seek medical aid</p>
+    </div>
+  </div>
+
+  <div class="card green">
+    <h3>Hypothermia (&lt;35°C)</h3>
+    <ul>
+      <li>Remove from cold; dry if wet; wrap in blanket/space blanket</li>
+      <li>Give warm sweet drinks if fully conscious</li>
+      <li>Call 000; be prepared for sudden collapse</li>
+      <li>Warm up SLOWLY — no direct heat, no hot bath, no alcohol, no skin rubbing</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Drowning</h3>
+    <ul>
+      <li>Remove from water safely — use rope/buoyant aid if possible</li>
+      <li>Call 000; lay on back; check airway; if not breathing → CPR</li>
+      <li><strong>Compression-only CPR NOT recommended</strong> for drowning — rescue breaths essential</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Electric Shock</h3>
+    <ul>
+      <li><strong>DO NOT touch casualty before power is off</strong></li>
+      <li>Domestic: turn off power or push casualty away with non-conducting material (wood, rope)</li>
+      <li>High voltage: stay away; notify electrical authorities; keep at least 10 m clear</li>
+      <li>Then: DRSABCD; cool burns with running water 20 min; call 000</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 15. BITES & STINGS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="bites">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FFF7ED">🐍</div>
+    <h2>Bites & Stings</h2>
+  </div>
+
+  <div class="card red">
+    <h3>Snake Bite — Pressure Immobilisation Technique (PIT)</h3>
+    <ul>
+      <li>Treat ALL bites as venomous until proven otherwise</li>
+      <li>Casualty must stay as still as possible</li>
+      <li>Apply wide heavy elastic bandage (10–15 cm) over bite site — firm, tight (can't slide finger under)</li>
+      <li>Second bandage from fingers/toes winding up as far as possible (half-over-half)</li>
+      <li>Immobilise limb with splint; keep casualty at complete rest; call 000</li>
+    </ul>
+    <div class="alert danger" style="margin-top:0.7rem">
+      <span class="icon">🚫</span>
+      <span>Do NOT wash site · do NOT elevate limb · do NOT use arterial tourniquet · do NOT cut and suck · do NOT try to catch snake</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Funnel Web Spider</h3>
+      <p>Same as snake → apply PIT immediately. Anti-venom available. Can cause death within 1 hour.</p>
+    </div>
+    <div class="card">
+      <h3>Redback Spider</h3>
+      <p>Cold compress 20 min. Reassure. Monitor. <strong>Child under 8 → call 000.</strong> Anti-venom available. Do NOT apply PIT.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Ticks</h3>
+    <ul>
+      <li>Do NOT pull out — risk of anaphylaxis</li>
+      <li>Kill with ether-containing spray; let drop off on its own</li>
+      <li>Monitor for allergic reaction; apply cold compress</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Box Jellyfish 🎐</h3>
+      <p>Remove from water; call 000; DRSABCD. Apply <strong>liberal vinegar for ≥30 sec</strong>. Pick off tentacles. Cold compress. Do NOT wash with fresh water.</p>
+    </div>
+    <div class="card">
+      <h3>Bluebottle Jellyfish</h3>
+      <p>Pick off tentacles; remove with sea water. <strong>HOT water immersion</strong> to relieve pain. (Opposite of Box Jellyfish!)</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Blue-Ringed Octopus / Cone Shell</h3>
+      <p>Apply PIT immediately. Urgently call 000. Can cause respiratory failure within 30 min → death. No anti-venom.</p>
+    </div>
+    <div class="card">
+      <h3>Stonefish / Fish Stings</h3>
+      <p><strong>HOT water immersion</strong> for up to 20 min (as hot as casualty can tolerate without scalding). Call 000. Do NOT use pressure bandage.</p>
+    </div>
+  </div>
+
+  <div class="card amber">
+    <h3>Quick Comparison — Treatment type</h3>
+    <table>
+      <tr><th>Bite/Sting</th><th>Treatment Method</th></tr>
+      <tr><td>Snake, Funnel Web, Blue-ringed Octopus, Cone Shell</td><td>PIT (Pressure Immobilisation Technique)</td></tr>
+      <tr><td>Redback Spider, Bees, Fire Ants</td><td>Cold compress; monitor for anaphylaxis</td></tr>
+      <tr><td>Box Jellyfish, Irukandji</td><td>Vinegar ≥30 sec</td></tr>
+      <tr><td>Bluebottle, Stonefish, Fish Stings</td><td>HOT water immersion</td></tr>
+      <tr><td>Ticks</td><td>Ether spray; let drop; no tweezing</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 16. CHILDREN SPECIFIC -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="children">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FDF4FF">👶</div>
+    <h2>Children & Childcare Specific</h2>
+  </div>
+
+  <div class="card">
+    <h3>Key Differences: Children vs Adults</h3>
+    <ul>
+      <li>Infants: <strong>obligatory nose breathers</strong> for first 6 months — blocked nose → respiratory failure</li>
+      <li>Infant airway: softer, shorter trachea — never tilt head back; maintain neutral position</li>
+      <li>Children breathe faster; slow breathing is a bad sign</li>
+      <li>More prone to dehydration — show signs earlier than adults</li>
+      <li>Larger head → more heat loss, more prone to hypothermia, greater head trauma risk</li>
+      <li>Thinner skin → more serious burns</li>
+      <li>Bones more flexible → greenstick fractures common</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>CPR Differences for Children/Infants</h3>
+    <ul>
+      <li><strong>Rate:</strong> same — 100–120/min; same ratio 30:2</li>
+      <li><strong>Depth:</strong> same — ⅓ depth of chest</li>
+      <li><strong>Infant compressions:</strong> 2 fingers only</li>
+      <li><strong>Child 1–8 yrs:</strong> 1 or 2 hands</li>
+      <li><strong>Infant rescue breaths:</strong> puff only, cover nose + mouth, neutral head position (no tilt)</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <h3>Reporting Requirements (Childcare)</h3>
+    <ul>
+      <li>Notify parents within <strong>24 hours</strong> of any incident, injury, trauma, or illness</li>
+      <li>Incident report completed within <strong>24 hours</strong></li>
+      <li>Records kept until child is aged <strong>25 years</strong></li>
+      <li>Serious incidents → notify Regulatory Authority (ACECQA) within 24 hours</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Mandatory First Aid Training in Childcare</h3>
+    <ul>
+      <li>At least one educator with current approved: First Aid qualification + Anaphylaxis management training + Emergency asthma management training</li>
+      <li>CPR: refresh every <strong>12 months</strong></li>
+      <li>First Aid, Asthma, Anaphylaxis: every <strong>3 years</strong></li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <h3>Fever in Children</h3>
+    <ul>
+      <li>Fever = temperature above <strong>38°C</strong></li>
+      <li>Remove excess clothing; sponge child; offer fluids; rest</li>
+      <li>If fever &gt;37.5°C → contact parents; advise GP</li>
+      <li>Baby under 3 months with fever &gt;38°C → call 000</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Multiple Injury Priority Order</h3>
+    <p style="font-family:'Syne',sans-serif; font-size:1.1rem; color:var(--red); font-weight:700">Not Breathing → Unconscious Breathing → Bleeds → Burns → Bites → Breaks → Shock</p>
+    <p style="font-size:0.85rem; color:var(--muted)">Always follow DRSABCD. Don't be afraid to call 000.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- QUICK REFERENCE CARD -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:#F5F3FF">⚡</div>
+    <h2>Quick Reference Cheat Sheet</h2>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr><th>Topic</th><th>Key number / rule</th></tr>
+      <tr><td>CPR ratio</td><td>30 compressions : 2 breaths</td></tr>
+      <tr><td>CPR rate</td><td>100–120/min all ages</td></tr>
+      <tr><td>AED survival</td><td>10% less per minute of delay</td></tr>
+      <tr><td>Asthma 4×4×4</td><td>1 puff, 4 breaths, 4 puffs, wait 4 min</td></tr>
+      <tr><td>EpiPen hold time</td><td>3 seconds; effect lasts 15–20 min</td></tr>
+      <tr><td>Anaphylaxis 2nd dose</td><td>If no response after 5 min</td></tr>
+      <tr><td>Burn cooling</td><td>Cool running water 20 min</td></tr>
+      <tr><td>Chemical burn cooling</td><td>Running water 1 hour</td></tr>
+      <tr><td>Nosebleed stop time</td><td>20 min max; then seek medical aid</td></tr>
+      <tr><td>Hypothermia definition</td><td>Body temp below 35°C</td></tr>
+      <tr><td>Heat stroke temp</td><td>Core above 40.6°C</td></tr>
+      <tr><td>Fever in children</td><td>Above 38°C</td></tr>
+      <tr><td>Box jellyfish treatment</td><td>Vinegar ≥30 sec</td></tr>
+      <tr><td>Stonefish/fish sting</td><td>HOT water immersion ≤20 min</td></tr>
+      <tr><td>Snake bandage firmness</td><td>Cannot easily slide finger underneath</td></tr>
+      <tr><td>Tourniquet placement</td><td>5–7 cm above wound</td></tr>
+      <tr><td>CPR refresh</td><td>Every 12 months</td></tr>
+      <tr><td>First Aid qualification refresh</td><td>Every 3 years</td></tr>
+      <tr><td>Childcare incident report</td><td>Within 24 hours</td></tr>
+      <tr><td>Childcare record retention</td><td>Until child turns 25</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CLASSROOM NOTES (from training day) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="classroom">
+  <div class="section-header">
+    <div class="section-icon" style="background:#FEF9EC">📝</div>
+    <h2>课堂笔记 — 培训当天重点</h2>
+  </div>
+
+  <div class="alert warning">
+    <span class="icon">⚠️</span>
+    <div>以下内容来自培训当天教练强调的要点，是对课本内容的<strong>补充和纠正</strong>，考核时特别注意！</div>
+  </div>
+
+  <!-- CPR Techniques -->
+  <div class="card red">
+    <h3>🫀 CPR 手法 — 教练特别强调</h3>
+    <ul>
+      <li><strong>头部仰角：</strong>仰头提颏时只需<strong>轻微</strong>后仰，不可过度后仰（成人/儿童均如此）</li>
+      <li><strong>站位：</strong>对成人做CPR时，从伤者<strong>90度侧面</strong>靠近，确保自身安全</li>
+      <li><strong>婴儿CPR体位：</strong>抱婴儿时头部朝下（head facing down）</li>
+      <li><strong>胸腔回弹：</strong>每次按压后手不离开，但必须让胸腔完全回弹，不持续施压</li>
+    </ul>
+  </div>
+
+  <!-- Rescue Breaths -->
+  <div class="card amber">
+    <h3>💨 人工呼吸 — 容易出错的地方</h3>
+    <ul>
+      <li><strong>胸腔没有起伏怎么办？</strong>先检查口腔是否有异物，然后重新摆正头部位置，再试</li>
+      <li>不要反复强行吹气——先检查，再调整，再吹</li>
+      <li>婴儿：轻轻吹气即可，不需要完整一口气</li>
+    </ul>
+  </div>
+
+  <!-- Recovery Position -->
+  <div class="card green">
+    <h3>🔄 复原卧位 — 方向细节</h3>
+    <ul>
+      <li>将伤者翻向<strong>与你同侧</strong>（same side as you），不是翻向内侧</li>
+      <li>适用：无意识但<strong>有正常呼吸</strong>的伤者</li>
+    </ul>
+  </div>
+
+  <!-- AED -->
+  <div class="card red">
+    <h3>⚡ AED 使用 — 两个关键细节</h3>
+    <div class="steps" style="margin-top:0.5rem">
+      <div class="step">
+        <div class="step-num r">1</div>
+        <div class="step-text"><strong>确保身体干燥</strong>再贴电极片——潮湿的皮肤会影响效果并可能导电</div>
+      </div>
+      <div class="step">
+        <div class="step-num r">2</div>
+        <div class="step-text"><strong>充电完成后</strong>才按电击按钮——不要抢先按，等机器提示</div>
+      </div>
+      <div class="step">
+        <div class="step-num r">3</div>
+        <div class="step-text">按下电击前大喊 <em>"Stand clear!"</em>，确认无人接触伤者</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Traps from trainer -->
+  <div class="card">
+    <h3>🚩 教练提示的4个常见错误</h3>
+    <table>
+      <tr><th>错误点</th><th>正确做法</th></tr>
+      <tr><td>头部过度后仰</td><td>轻微后仰即可，尤其婴儿保持中立位</td></tr>
+      <tr><td>胸腔无起伏时继续吹气</td><td>先查口腔异物，重新摆头，再吹</td></tr>
+      <tr><td>AED充电中就按按钮</td><td>等充电完成，机器提示后再按</td></tr>
+      <tr><td>未擦干皮肤就贴电极</td><td>贴片前确保皮肤干燥</td></tr>
+    </table>
+  </div>
+
+  <!-- Q&A -->
+  <div class="card">
+    <h3>🙋 课堂问答 Q&amp;A</h3>
+    <div class="alert info" style="margin-bottom:0.5rem">
+      <span class="icon">❓</span>
+      <div><strong>Q：CPR时头部怎么摆？</strong><br>A：轻微后仰，不可过度。</div>
+    </div>
+    <div class="alert info" style="margin-bottom:0.5rem">
+      <span class="icon">❓</span>
+      <div><strong>Q：吹气时胸腔没起伏怎么办？</strong><br>A：检查口腔异物 → 重新摆正头部 → 再试。</div>
+    </div>
+    <div class="alert info">
+      <span class="icon">❓</span>
+      <div><strong>Q：AED什么时候按电击按钮？</strong><br>A：充电完成后（机器提示），确认无人接触伤者，再按。</div>
+    </div>
+  </div>
+
+  <!-- TL;DR summary -->
+  <div class="alert warning">
+    <span class="icon">💡</span>
+    <div><strong>不确定怎么做？</strong>永远先打 <strong>000</strong>。</div>
+  </div>
+
+</div>
+
+</main>
+
+<footer>
+  <p>AWFA First Aid E-Manual v7.4 · Study notes compiled for exam preparation · Always follow current ARC guidelines</p>
+</footer>
+
+<script>
+function doSearch(query) {
+  // Remove previous highlights
+  document.querySelectorAll('.highlight').forEach(el => {
+    el.outerHTML = el.innerHTML;
+  });
+
+  if (!query || query.length < 2) return;
+
+  const walker = document.createTreeWalker(
+    document.querySelector('main'),
+    NodeFilter.SHOW_TEXT,
+    null
+  );
+
+  const nodes = [];
+  let node;
+  while (node = walker.nextNode()) nodes.push(node);
+
+  const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+
+  nodes.forEach(textNode => {
+    if (re.test(textNode.textContent)) {
+      const span = document.createElement('span');
+      span.innerHTML = textNode.textContent.replace(re, '<span class="highlight">$1</span>');
+      textNode.parentNode.replaceChild(span, textNode);
+    }
+  });
+
+  // Scroll to first highlight
+  const first = document.querySelector('.highlight');
+  if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>
